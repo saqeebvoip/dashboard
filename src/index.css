@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  /* Light mode (default) */
+  :root {
+    --bg-current: #ffffff;
+    --text-current: #000000;
+    color-scheme: light;
+  }
+
+  /* Dark mode */
+  html.dark {
+    --bg-current: #111124;
+    --text-current: #ffffff;
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    background-color: var(--bg-current);
+    color: var(--text-current);
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+}
+
+@theme {
+  /* Exact Brand Colors */
+  --color-brand-bg: #211f3e;
+  --color-brand-accent: #008fd0;
+
+  /* Gradient Colors for Waves/Logo */
+  --color-ui-cyan: #22d3ee;
+  --color-ui-lime: #bef264;
+}
+
+@layer utilities {
+  /* Ensure dark mode background and text colors */
+  html.dark {
+    @apply bg-[#111124] text-white;
+  }
+
+  /* Force dark mode colors on main containers */
+  html.dark .dark\:bg-\[\#211F3E\] {
+    background-color: #211f3e !important;
+  }
+
+  html.dark .dark\:bg-\[\#111124\] {
+    background-color: #111124 !important;
+  }
+
+  html.dark .dark\:text-white {
+    color: white !important;
+  }
+}
+
+/* Scrollbar styling for both light and dark modes */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 4px;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
